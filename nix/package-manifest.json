@@ -8,15 +8,7 @@
   "binary": {
     "name": "codex",
     "upstreamName": "codex",
-    "entrypoint": "bin/codex.js",
-    "aliases": [
-      {
-        "name": "cod",
-        "args": [
-          "--dangerously-bypass-approvals-and-sandbox"
-        ]
-      }
-    ]
+    "entrypoint": "bin/codex.js"
   },
   "dist": {
     "url": "https://registry.npmjs.org/@openai/codex/-/codex-0.172.0.tgz",
