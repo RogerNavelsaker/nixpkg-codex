@@ -7,7 +7,7 @@ Never hand-edit `.seeds/*.jsonl` or `.mulch/expertise/*.jsonl`; always use the `
 ## Session lifecycle
 
 - **Start of session**: run `seeds prime` and `mulch prime` (or `mulch prime --files <paths...>`) to load tracker workflow rules and relevant expertise records; run `seeds triage --format json` (or `seeds graph --open-only`) when selecting or ordering ready work.
-- **Before finishing**: close or file follow-up seeds (`seeds close`, `seeds create --from <id>`), record durable learnings or decisions in Mulch (`mulch learn` suggests domains for files changed since a Git ref, then `mulch record <domain> ... --evidence-seeds <id>`), and commit state changes when appropriate (`seeds sync` for `.seeds/`, `mulch sync` for `.mulch/`).
+- **Before finishing**: close or file follow-up seeds (`seeds close`, `seeds create --title "..." --from <id>`), record durable learnings or decisions in Mulch (`mulch learn` suggests domains for files changed since a Git ref, then `mulch record <domain> --type convention "<content>" --evidence-seeds <id>`), and commit state changes when appropriate (`seeds sync` for `.seeds/`, `mulch sync` for `.mulch/`).
 
 ## Conventions (Seeds)
 
@@ -46,7 +46,7 @@ These commands analyze the `.seeds/` of the checkout they run in:
 
 - **Query prior context**: `mulch prime`, `mulch query --domain <domain>`, or `mulch search "<query>"`.
 - **Record insights / decisions / failures**:
-  `mulch record <domain> --type <convention|pattern|failure|decision|reference|guide> --description "..." --evidence-seeds <id>`
+  `mulch record <domain> --type convention "<content>" --evidence-seeds <id>` (or `--type failure --description "..." --resolution "..."`, `--type decision --title "..." --rationale "..."`, or `--type pattern|reference|guide --name "..." --description "..."`
   (for `decision`, prefer `--title "..." --rationale "..."`; for `failure`, provide `--description "..." --resolution "..."`).
 - **Commit expertise changes**: `mulch sync` validates, stages, and commits `.mulch/` changes (`mulch sync --message "..."` sets the commit message).
 
@@ -71,4 +71,4 @@ Used by `/wayfinder`. The **map** is an epic seed with **child** seeds as ticket
 - **Blocking**: `seeds dep add <child-id> <blocker-id>` (verify acyclic structure and critical path with `seeds graph --open-only --critical-path` / `seeds insights --format json`).
 - **Frontier query**: `seeds plan show <map-id> --format json` alongside `seeds ready --label-any wayfinder:research,wayfinder:prototype,wayfinder:grilling,wayfinder:task --format json` and `seeds triage --format json` (or `seeds tracks --format json` when fanning out parallel tracks); pick the first open, unblocked, unassigned (`status == "open"` and no `assignee`) child by plan order (breaking ties by `seeds triage` score).
 - **Claim**: `seeds update <id> --claim --as <agent>`, the session's first write.
-- **Resolve**: append the answer under `## Answer` in the child's description (`seeds update <id> --description "..."`), close with `seeds close <id> --reason "<gist>"`, append a context pointer under `## Decisions so far` on `<map-id>`, and record durable learnings in Mulch (`mulch record <domain> ... --evidence-seeds <id>`).
+- **Resolve**: append the answer under `## Answer` in the child's description (`seeds update <id> --description "..."`), close with `seeds close <id> --reason "<gist>"`, append a context pointer under `## Decisions so far` on `<map-id>`, and record durable learnings in Mulch (`mulch record <domain> --type convention "<content>" --evidence-seeds <id>`).
